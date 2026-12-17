@@ -249,6 +249,8 @@ uvicorn app.main:app --reload --port 8000
 
 > **首次启动较慢属正常**：`lifespan` 会预热向量库，`sentence-transformers` 需要下载 `BAAI/bge-small-zh-v1.5` 模型（约 100MB 级），并完成一次编码。
 >
+> **国内网络说明**：直连 huggingface.co 可能超时（报错 `WinError 10060 ... processor_config.json`）。`app/config.py` 已自动处理：默认走 `hf-mirror.com` 镜像下载；若本地缓存已有模型则设为离线模式，不再联网检查。若在未经过 `app.config` 的独立脚本中使用该模型，可手动设置环境变量：`HF_HUB_OFFLINE=1`（已有缓存时）或 `HF_ENDPOINT=https://hf-mirror.com`。
+>
 > **VSCode 一键调试**：按 `F5` 选择 `Python Debugger: FastAPI`，会先执行 `kill-port-8000` 释放端口，再以 `backend` 为工作目录启动 uvicorn。
 
 ### 3.5 启动前端

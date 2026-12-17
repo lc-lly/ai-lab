@@ -2,11 +2,10 @@ import chromadb
 from chromadb.api.models.Collection import Collection
 from chromadb.utils import embedding_functions
 
-from app.config import BASE_DIR
+from app.config import BASE_DIR, EMBEDDING_MODEL_NAME
 
 KB_DIR = BASE_DIR / "data" / "kb"
 CHROMA_DIR = BASE_DIR / "data" / "chroma"
-EMBEDDING_MODEL_NAME = "BAAI/bge-small-zh-v1.5"
 
 _collection = None
 

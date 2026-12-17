@@ -1,5 +1,20 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict
+import os
 from pathlib import Path
+
+EMBEDDING_MODEL_NAME = "BAAI/bge-small-zh-v1.5"
+
+# 国内直连 huggingface.co 会超时：下载走 hf-mirror 镜像；
+# 如果本地缓存里已经有模型，就直接离线加载，不再联网检查更新。
+# 必须在导入任何会用到 huggingface_hub 的库之前设置：它在导入时就会把环境变量读成常量。
+os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
+_hf_cache = Path(
+    os.environ.get("HF_HUB_CACHE")
+    or Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface")) / "hub"
+)
+if (_hf_cache / ("models--" + EMBEDDING_MODEL_NAME.replace("/", "--"))).exists():
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # 后端项目的根路径
 BASE_DIR = Path(__file__).resolve().parent.parent
